@@ -35,7 +35,7 @@
         <div class="head">
             <div class="circle"></div>
             <div class="img">
-            <img src="../../admin/medicos/imagenes/<?php echo $reg['imagen']; ?>" > 
+            <img src="../../admin/medicos/foto.php?id=<?php echo $reg['idMedico']; ?>" > 
             </div>
         </div>
         

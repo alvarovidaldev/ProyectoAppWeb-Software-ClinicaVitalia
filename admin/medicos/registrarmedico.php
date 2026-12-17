@@ -20,6 +20,12 @@ if ($_POST) {
     $es =$_POST['esp'];
     
 
+    require_once '../../includes/validarFoto.php';
+    $foto = validarFoto($_FILES['imagen'] ?? null);
+    if (!$foto['ok']) {
+        rechazarFoto($foto['error']);
+    }
+
     $pashash=password_hash($p,PASSWORD_DEFAULT);
     var_dump($pashash);
 
@@ -28,12 +34,16 @@ if ($_POST) {
 
     $res = mysqli_query($db,$con_sql);
         if($res){
-            if(isset($_FILES['imagen']) && $_FILES['imagen']['error'] !== UPLOAD_ERR_NO_FILE){
+            if(!$foto['vacio']){
                 $i = mysqli_insert_id($db);
                 $tmp=$_FILES['imagen']['tmp_name'];
-                @copy($tmp,'imagenes/'.$i);
-                $sql = "UPDATE medico SET imagen = '$i' WHERE idMedico = '$i'";
-                mysqli_query($db, $sql);
+                $mime=$foto['mime'];
+                $null = null;
+                $stmt = mysqli_prepare($db, "UPDATE medico SET foto = ?, fotoTipo = ? WHERE idMedico = ?");
+                mysqli_stmt_bind_param($stmt, "bsi", $null, $mime, $i);
+                mysqli_stmt_send_long_data($stmt, 0, file_get_contents($tmp));
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
             }
             ?>
             <script>

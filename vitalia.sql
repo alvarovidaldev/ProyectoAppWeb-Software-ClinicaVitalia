@@ -120,6 +120,8 @@ CREATE TABLE `medico` (
   `especialidad` varchar(45) CHARACTER SET utf8 COLLATE utf8_spanish_ci NOT NULL,
   `mCi` varchar(20) CHARACTER SET utf8 COLLATE utf8_spanish_ci NOT NULL,
   `imagen` varchar(100) NOT NULL,
+  `foto` mediumblob DEFAULT NULL,
+  `fotoTipo` varchar(50) DEFAULT NULL,
   `email` varchar(80) CHARACTER SET utf8 COLLATE utf8_spanish_ci NOT NULL,
   `pasword` char(65) CHARACTER SET utf8 COLLATE utf8_spanish_ci NOT NULL,
   `estado` varchar(20) CHARACTER SET utf8 COLLATE utf8_spanish_ci NOT NULL DEFAULT 'Activo'

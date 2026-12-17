@@ -19,6 +19,12 @@
         $var4=$_POST['tel'];
         // $var5=$_FILES['imagen']['name'];
 
+        require_once '../../includes/validarFoto.php';
+        $foto = validarFoto($_FILES['imagen'] ?? null);
+        if (!$foto['ok']) {
+            rechazarFoto($foto['error']);
+        }
+
     $con_sql = "UPDATE medico SET mNombre='$var0',mPaterno='$var1',mMaterno='$var2',especialidad='$var3',mTelefono='$var4' WHERE idMedico='$cod'";
         //,paterno='$var1',materno='$var2',telefono='$var3'
         $resm=mysqli_query($db,$con_sql);
@@ -32,11 +38,16 @@
         // } 
 
         if($resm){
-            if(isset($_FILES['imagen']) && $_FILES['imagen']['error'] !== UPLOAD_ERR_NO_FILE){
+            if(!$foto['vacio']){
                 $tmp=$_FILES['imagen']['tmp_name'];
-                @copy($tmp,'imagenes/'.$cod);
-                $sql = "UPDATE medico SET imagen = '$cod' WHERE idMedico = '$cod'";
-                mysqli_query($db, $sql);
+                $mime=$foto['mime'];
+                $null = null;
+                $idm = (int)$cod;
+                $stmt = mysqli_prepare($db, "UPDATE medico SET foto = ?, fotoTipo = ? WHERE idMedico = ?");
+                mysqli_stmt_bind_param($stmt, "bsi", $null, $mime, $idm);
+                mysqli_stmt_send_long_data($stmt, 0, file_get_contents($tmp));
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
             }
 
             if ($tipo=='administradores'){

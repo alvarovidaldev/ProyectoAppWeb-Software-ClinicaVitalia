@@ -128,7 +128,7 @@
                     <td data-label="Nombre:"> <?php echo $reg['mNombre']; ?> </td>
                     <td data-label="Apellido Paterno:"> <?php echo $reg['mPaterno']; ?> </td>
                     <td data-label="Apellido Materno:"> <?php echo $reg['mMaterno']; ?> </td>
-                    <td data-label="Imagen:"> <img src="imagenes/<?php echo $reg['imagen']?>" width="100" height="100"> </td>
+                    <td data-label="Imagen:"> <img src="foto.php?id=<?php echo $reg['idMedico']; ?>" width="100" height="100"> </td>
                     <td data-label="Especialidad:"> <?php echo $reg['especialidad']; ?> </td>
                     <td data-label="Cedula:"> <?php echo $reg['mCi']; ?> </td>
                     <td data-label="Telefono:"> <?php echo $reg['mTelefono']; ?> </td>
